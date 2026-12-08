@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategic Dependency Analysis™ — SDA-Analysis</title>
+<meta name="description" content="Strategic Dependency Analysis™ maps the dependencies that determine whether a business survives disruption — before the disruption arrives. A proprietary framework by Calcorp Capital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #1C1C1C;
+    --paper:  #F0EBE1;
+    --gold:   #B8933A;
+    --goldL:  #D4AA55;
+    --slate:  #4A5568;
+    --rule:   #D4C8B4;
+    --cream:  #E8E0D0;
+    --white:  #FAFAF8;
+    --red:    #8B2020;
+    --amber:  #C47A1A;
+    --green:  #1A5C3A;
+    --serif:  'Playfair Display', Georgia, serif;
+    --sans:   'IBM Plex Sans', 'Helvetica Neue', sans-serif;
+    --mono:   'IBM Plex Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(28,28,28,0.96);
+    border-bottom: 1px solid rgba(184,147,58,0.25);
+    backdrop-filter: blur(8px);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(240,235,225,0.5);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--paper); }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  section.full { max-width: none; padding: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 80px;
+    align-items: center;
+    padding: 120px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 28px;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-body {
+    font-size: 17px;
+    color: rgba(240,235,225,0.7);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 44px;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-gold {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--ink);
+    border: 1px solid var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-gold:hover { background: var(--goldL); border-color: var(--goldL); }
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: transparent;
+    color: rgba(240,235,225,0.6);
+    border: 1px solid rgba(240,235,225,0.2);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { color: var(--paper); border-color: rgba(240,235,225,0.5); }
+
+  /* ── RADAR HERO ── */
+  .radar-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .radar-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: rgba(240,235,225,0.3);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .radar-legend {
+    display: flex; gap: 20px; margin-top: 16px;
+    justify-content: center;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 9px;
+    color: rgba(240,235,225,0.4); letter-spacing: 0.06em;
+  }
+  .legend-dot { width: 20px; height: 2px; border-radius: 1px; }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--rule), transparent);
+    margin: 0;
+  }
+
+  /* ── DARK BAND ── */
+  .dark-band {
+    background: #141414;
+    padding: 80px 48px;
+  }
+  .dark-band-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: 16px;
+    color: rgba(240,235,225,0.65);
+    max-width: 600px;
+    line-height: 1.75;
+  }
+
+  /* ── PRINCIPLE GRID ── */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(212,200,180,0.15);
+    margin-top: 60px;
+  }
+  .principle-cell {
+    background: #1C1C1C;
+    padding: 36px 32px;
+  }
+  .principle-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .principle-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .principle-body {
+    font-size: 14px;
+    color: rgba(240,235,225,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── DEPENDENCY STRIP ── */
+  .dep-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(212,200,180,0.12);
+    margin-top: 48px;
+  }
+  .dep-cell {
+    background: #141414;
+    padding: 28px 24px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .dep-cell:hover { border-top-color: var(--gold); }
+  .dep-code {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+  .dep-name {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .dep-desc {
+    font-size: 12px;
+    color: rgba(240,235,225,0.45);
+    line-height: 1.6;
+  }
+
+  /* ── SECTOR TAGS ── */
+  .sector-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 40px;
+  }
+  .sector-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid rgba(212,200,180,0.25);
+    color: rgba(240,235,225,0.5);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .sector-tag:hover { border-color: var(--gold); color: var(--gold); }
+  .sector-tag.active { border-color: var(--gold); color: var(--gold); background: rgba(184,147,58,0.08); }
+
+  /* ── VELOCITY TABLE ── */
+  .velocity-table {
+    width: 100%; border-collapse: collapse;
+    margin-top: 40px;
+  }
+  .velocity-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(240,235,225,0.35);
+    padding: 10px 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(212,200,180,0.15);
+    font-weight: 400;
+  }
+  .velocity-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(212,200,180,0.08);
+    font-size: 14px;
+    color: rgba(240,235,225,0.7);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .velocity-table tr:last-child td { border-bottom: none; }
+  .vel-sym {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .vel-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── PRODUCT TIERS ── */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(212,200,180,0.12);
+    margin-top: 48px;
+  }
+  .tier-card {
+    background: #1C1C1C;
+    padding: 40px 36px;
+    position: relative;
+  }
+  .tier-card.featured {
+    background: #222;
+    border-top: 2px solid var(--gold);
+  }
+  .tier-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 3px 10px;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .tier-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .tier-price {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: rgba(240,235,225,0.45);
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(212,200,180,0.12);
+  }
+  .tier-price strong {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--paper);
+    font-weight: 700;
+  }
+  .tier-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .tier-features li {
+    font-size: 13px;
+    color: rgba(240,235,225,0.6);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(212,200,180,0.06);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+  }
+  .tier-features li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  .tier-features li:last-child { border-bottom: none; }
+
+  /* ── PROOF POINTS ── */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(212,200,180,0.12);
+    margin-top: 48px;
+  }
+  .proof-cell {
+    background: #1C1C1C;
+    padding: 36px 32px;
+  }
+  .proof-quote {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+    color: rgba(240,235,225,0.8);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    padding-left: 20px;
+    border-left: 2px solid var(--gold);
+  }
+  .proof-attr {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(240,235,225,0.35);
+    text-transform: uppercase;
+  }
+  .proof-sector {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--gold);
+    padding: 80px 48px;
+    text-align: center;
+  }
+  .cta-band .section-title { color: var(--ink); }
+  .cta-band .section-body { color: rgba(28,28,28,0.7); margin: 0 auto 40px; }
+  .btn-dark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-block;
+    margin: 8px;
+  }
+  .btn-dark:hover { background: #333; }
+  .btn-ink-ghost {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid rgba(28,28,28,0.4);
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+    margin: 8px;
+  }
+  .btn-ink-ghost:hover { border-color: var(--ink); }
+
+  /* ── FORM ── */
+  .form-section {
+    max-width: 560px; margin: 0 auto;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-field.full { grid-column: 1/-1; }
+  .form-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(240,235,225,0.4);
+  }
+  .form-inp {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,200,180,0.15);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-inp:focus { border-color: var(--gold); }
+  .form-inp::placeholder { color: rgba(240,235,225,0.2); }
+  select.form-inp { appearance: none; cursor: pointer; }
+  textarea.form-inp { resize: vertical; min-height: 100px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f0f0f;
+    border-top: 1px solid rgba(212,200,180,0.1);
+    padding: 48px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(240,235,225,0.3);
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+  }
+  .footer-col-title {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(240,235,225,0.3);
+    margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(240,235,225,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--paper); }
+  .footer-base {
+    max-width: 1200px; margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212,200,180,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-base-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(240,235,225,0.25);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(212,200,180,0.12);
+    margin-top: 60px;
+  }
+  .stat-cell {
+    background: #141414;
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(240,235,225,0.4);
+    line-height: 1.5;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(240,235,225,0.25);
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  .scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, rgba(184,147,58,0.5), transparent); }
+
+  /* ── VIABILITY ZONES ── */
+  .zone-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(212,200,180,0.12);
+    margin-top: 40px;
+  }
+  .zone-cell { padding: 24px 20px; }
+  .zone-cell.z-red { background: rgba(139,32,32,0.12); border-top: 3px solid #8B2020; }
+  .zone-cell.z-amber { background: rgba(196,122,26,0.12); border-top: 3px solid #C47A1A; }
+  .zone-cell.z-yellow { background: rgba(184,147,58,0.08); border-top: 3px solid #B8933A; }
+  .zone-cell.z-green { background: rgba(26,92,58,0.12); border-top: 3px solid #1A5C3A; }
+  .zone-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+  .zone-cell.z-red .zone-label { color: #CC4444; }
+  .zone-cell.z-amber .zone-label { color: #D4903A; }
+  .zone-cell.z-yellow .zone-label { color: var(--gold); }
+  .zone-cell.z-green .zone-label { color: #2A8A54; }
+  .zone-desc { font-size: 12px; color: rgba(240,235,225,0.5); line-height: 1.6; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; }
+    section { padding: 64px 24px; }
+    .dark-band { padding: 64px 24px; }
+    .principle-grid { grid-template-columns: 1fr; }
+    .dep-strip { grid-template-columns: 1fr 1fr; }
+    .tier-grid { grid-template-columns: 1fr; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .zone-strip { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-base { flex-direction: column; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">SDA-Analysis</a>
+  <ul class="nav-links">
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#engage">Request Briefing</a>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative; min-height:100vh; display:flex; align-items:center;">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Strategic Dependency Analysis™</div>
+      <h1 class="hero-headline">
+        Control of capabilities matters more than<em> ownership</em> of assets.
+      </h1>
+      <p class="hero-body">
+        Most risk frameworks tell you what a business is worth. SDA maps who controls it — and what happens to that control when circumstances change. The dependencies that determine whether a business survives disruption are almost always visible before the disruption arrives.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#engage">Request a Briefing</a>
+        <a class="btn-ghost" href="#framework">How SDA Works</a>
+      </div>
+    </div>
+    <div class="radar-hero">
+      <div class="radar-label">Live SDA Profile — Illustrative</div>
+      <canvas id="radar-canvas" width="420" height="380"></canvas>
+      <div class="radar-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#b8933a"></div>Raw Exposure</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#2a8a54"></div>Residual Exposure</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" style="left:50%;bottom:32px;position:absolute">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- STAT ROW -->
+<div class="dark-band">
+  <div class="dark-band-inner">
+    <div class="stat-row">
+      <div class="stat-cell">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Years of M&A and advisory experience behind the framework</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Dependency categories across core and sector-specific overlays</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">v3</div>
+        <div class="stat-label">Current framework version incorporating prior art from 2005</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Sector modules including Healthcare, Agriculture, NDIS, and Energy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="section-label">The Framework</div>
+  <h2 class="section-title">Built on twenty years of prior art.<br>Refined for what comes next.</h2>
+  <p class="section-body">Strategic Dependency Analysis™ was first developed as the CRMA (Corporate Risk Management Architecture) framework in 2005. SDA v3 incorporates four additions that make it genuinely prospective — assessing what is moving, not just what exists.</p>
+
+  <div class="principle-grid">
+    <div class="principle-cell">
+      <div class="principle-num">The Core Principle</div>
+      <div class="principle-title">Control, not ownership</div>
+      <p class="principle-body">A business can be fully owned but operationally controlled by third parties through any of its dependency categories. SDA maps the gap between what an owner holds on paper and what third parties can still control after any transaction or strategic change closes.</p>
+    </div>
+    <div class="principle-cell">
+      <div class="principle-num">The v3 Addition</div>
+      <div class="principle-title">The Initiative Gate</div>
+      <p class="principle-body">Every new initiative — product launch, market entry, acquisition, new financing — is assessed through a six-gate sequence before commitment. The bridge-and-tiger principle applied at the point of decision, not in the rear-view mirror after the dependency is already embedded.</p>
+    </div>
+    <div class="principle-cell">
+      <div class="principle-num">The Living System</div>
+      <div class="principle-title">Velocity, not snapshots</div>
+      <p class="principle-body">Dependencies are rated for velocity — Stable, Increasing, Decreasing, or Latent. A low-severity dependency with high velocity is more dangerous than a high-severity dependency that is stable and managed. SDA tracks direction, not just position.</p>
+    </div>
+    <div class="principle-cell">
+      <div class="principle-num">Board Alignment</div>
+      <div class="principle-title">A shared language</div>
+      <p class="principle-body">Board risk alignment fails not because of bad data but because each director reads risk through their own prior experience. The RADAR chart gives every board member — the banker, the operator, the lawyer, the founder — the same view of the same business for the first time.</p>
+    </div>
+    <div class="principle-cell">
+      <div class="principle-num">Calibrated Thresholds</div>
+      <div class="principle-title">Quantified, not qualified</div>
+      <p class="principle-body">SDA v3 replaces qualitative HIGH/MEDIUM/LOW ratings with Grade C through G severity thresholds calibrated against NPAT impact, credit rating movement, regulatory obligation type, and revenue consequence. Defensible in any deal room.</p>
+    </div>
+    <div class="principle-cell">
+      <div class="principle-num">The Viability Flag</div>
+      <div class="principle-title">Beyond risk reporting</div>
+      <p class="principle-body">When the composite residual exposure profile crosses defined thresholds across multiple categories simultaneously, the Viability Flag fires. Not implied — explicit. The going-concern equivalent for dependency analysis, with defined escalation pathways.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DEPENDENCY CATEGORIES -->
+<div class="dark-band" id="categories">
+  <div class="dark-band-inner">
+    <div class="section-label">The Dependency Map</div>
+    <h2 class="section-title">Five core categories.<br>Sector overlays on top.</h2>
+    <p class="section-body">The core five categories apply to every analysis. Sector-specific additions layer on top — they do not replace the core architecture.</p>
+    <div class="dep-strip">
+      <div class="dep-cell">
+        <div class="dep-code">D1 — Financial</div>
+        <div class="dep-name">Capital Structure & Revenue</div>
+        <p class="dep-desc">Debt covenants, customer concentration, working capital constraints, equity structure. Where financial control can be exercised against the business by third parties.</p>
+      </div>
+      <div class="dep-cell">
+        <div class="dep-code">D2 — Market</div>
+        <div class="dep-name">Channel & Customer Control</div>
+        <p class="dep-desc">Customer dependency, supplier concentration, platform lock-in, distribution control. Where market relationships create asymmetric control over the entity.</p>
+      </div>
+      <div class="dep-cell">
+        <div class="dep-code">D3 — Regulatory</div>
+        <div class="dep-name">Licences & Approvals</div>
+        <p class="dep-desc">Licences, permits, certifications, government counterparty risk. Where regulatory gatekeepers hold veto power over operations or ownership transfer.</p>
+      </div>
+      <div class="dep-cell">
+        <div class="dep-code">D4 — Knowledge</div>
+        <div class="dep-name">Key Person & IP</div>
+        <p class="dep-desc">Key person risk, institutional knowledge concentration, tacit expertise, proprietary methodology. Where capability resides in people rather than systems or documented assets.</p>
+      </div>
+      <div class="dep-cell">
+        <div class="dep-code">D5 — Infrastructure</div>
+        <div class="dep-name">Physical & Digital Assets</div>
+        <p class="dep-desc">Physical assets, operational technology, data sovereignty, cloud infrastructure. Dependencies that constrain operational flexibility, transferability, or continuity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- VELOCITY -->
+<section>
+  <div class="section-label">Velocity Ratings</div>
+  <h2 class="section-title">Direction matters more than position.</h2>
+  <p class="section-body">A dependency that is HIGH today but decreasing is fundamentally different from one that is LOW but moving rapidly toward HIGH on a specific trigger. SDA rates both — and tracks which is more dangerous.</p>
+
+  <table class="velocity-table">
+    <thead>
+      <tr>
+        <th style="width:60px">Signal</th>
+        <th style="width:140px">Rating</th>
+        <th>What it means</th>
+        <th>Priority action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="vel-sym" style="color:var(--slate)">→</span></td>
+        <td><span class="vel-label" style="color:var(--slate)">Stable</span></td>
+        <td>Dependency exists at current severity and is not trending. Monitor quarterly.</td>
+        <td style="color:rgba(240,235,225,0.4)">Standard quarterly review</td>
+      </tr>
+      <tr>
+        <td><span class="vel-sym" style="color:var(--amber)">↑</span></td>
+        <td><span class="vel-label" style="color:var(--amber)">Increasing</span></td>
+        <td>Structural forces are making this dependency more severe over time. Active management required.</td>
+        <td style="color:var(--amber)">Management action plan with KVIs within 60 days</td>
+      </tr>
+      <tr>
+        <td><span class="vel-sym" style="color:var(--green)">↓</span></td>
+        <td><span class="vel-label" style="color:var(--green)">Decreasing</span></td>
+        <td>Active mitigation is reducing this dependency. Confirm the trajectory is sustainable.</td>
+        <td style="color:var(--green)">Verify KVI achievement. Document and maintain.</td>
+      </tr>
+      <tr>
+        <td><span class="vel-sym" style="color:var(--gold)">⚡</span></td>
+        <td><span class="vel-label" style="color:var(--gold)">Latent</span></td>
+        <td>Currently LOW severity. A specific trigger event would make it HIGH immediately. The most dangerous category — requires scenario planning now, before the trigger fires.</td>
+        <td style="color:var(--gold)">Cascade scenario design. Trigger event register. Immediate.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:48px">
+    <div class="section-label">Viability Zones</div>
+    <h3 style="font-family:var(--serif);font-size:22px;color:var(--paper);margin-bottom:12px;line-height:1.25">When the composite profile crosses a threshold, the Viability Flag fires.</h3>
+    <div class="zone-strip">
+      <div class="zone-cell z-red">
+        <div class="zone-label">Viability Zone — Red</div>
+        <p class="zone-desc">Residual Exposure ≥70% in three or more categories simultaneously. Board notification immediate. No new capital commitments without board approval. Viability Assessment Module initiated.</p>
+      </div>
+      <div class="zone-cell z-amber">
+        <div class="zone-label">Elevated Concern — Amber</div>
+        <p class="zone-desc">Two categories at ≥70%, or one at ≥85% Residual Exposure. Board notification at next scheduled meeting. Management action plan with KVIs required within 30 days.</p>
+      </div>
+      <div class="zone-cell z-yellow">
+        <div class="zone-label">Watch — Yellow</div>
+        <p class="zone-desc">Any category at ≥50% with ↑ Increasing or ⚡ Latent velocity. Management action plan with KVIs required within 60 days. Quarterly review accelerated to monthly.</p>
+      </div>
+      <div class="zone-cell z-green">
+        <div class="zone-label">Standard — Green</div>
+        <p class="zone-desc">No category at ≥50%, or ≥50% with → Stable or ↓ Decreasing velocity. Standard quarterly RADAR reporting. Annual full recalibration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SECTORS -->
+<div class="dark-band" id="sectors">
+  <div class="dark-band-inner">
+    <div class="section-label">Sector Modules</div>
+    <h2 class="section-title">Sector-specific overlays.<br>One consistent architecture.</h2>
+    <p class="section-body">Each sector module adds dependency categories that the core five do not fully capture. The framework travels across domains because dependencies, velocity, and cascade risk exist in every complex operating system.</p>
+    <div class="sector-grid">
+      <div class="sector-tag active">M&A General</div>
+      <div class="sector-tag active">Agriculture</div>
+      <div class="sector-tag active">Healthcare / Clinical</div>
+      <div class="sector-tag active">Technology / AI</div>
+      <div class="sector-tag active">Energy / Infrastructure</div>
+      <div class="sector-tag active">Wine / Beverage</div>
+      <div class="sector-tag active">Professional Services</div>
+      <div class="sector-tag active">NDIS / Allied Health</div>
+      <div class="sector-tag">Financial Services</div>
+      <div class="sector-tag">Start-Up / Venture</div>
+      <div class="sector-tag">NFP / Government</div>
+      <div class="sector-tag">Franchise Networks</div>
+    </div>
+    <p style="font-family:var(--mono);font-size:10px;color:rgba(240,235,225,0.3);margin-top:20px;letter-spacing:0.06em">Additional sector modules in development — contact us to discuss your specific sector requirements.</p>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PLATFORM / PRODUCT TIERS -->
+<section id="platform">
+  <div class="section-label">The Platform</div>
+  <h2 class="section-title">From initial scan to living board intelligence.</h2>
+  <p class="section-body">SDA is available as a one-time advisory engagement, a recurring diagnostic subscription, or an integrated board reporting platform. Each tier builds on the last.</p>
+
+  <div class="tier-grid">
+    <div class="tier-card">
+      <div class="tier-badge">Diagnostic</div>
+      <div class="tier-name">SDA Scan</div>
+      <div class="tier-price">From <strong>$4,500</strong><br>per engagement</div>
+      <ul class="tier-features">
+        <li>Rapid SDA across all five core dependency categories</li>
+        <li>Sector-specific overlay applied</li>
+        <li>Velocity ratings and cascade scenario</li>
+        <li>RADAR chart output — raw and residual exposure</li>
+        <li>Viability Zone assessment</li>
+        <li>Written advisory findings and deal implications</li>
+        <li>Suitable for: pre-transaction due diligence, advisory briefing</li>
+      </ul>
+      <a class="btn-ghost" href="#engage" style="display:block;text-align:center">Enquire</a>
+    </div>
+    <div class="tier-card featured">
+      <div class="tier-badge">Subscription</div>
+      <div class="tier-name">SDA Intelligence</div>
+      <div class="tier-price">From <strong>$1,800</strong><br>per quarter</div>
+      <ul class="tier-features">
+        <li>Full initial SDA establishing the baseline profile</li>
+        <li>Quarterly RADAR update with velocity trend</li>
+        <li>SDADM dynamic scenario monitoring</li>
+        <li>Initiative Assessment Gate for new decisions</li>
+        <li>Key Value Indicator register — maintained and reported</li>
+        <li>Cyber Overlay — quarterly refresh</li>
+        <li>Board-ready RADAR report each quarter</li>
+        <li>Annual full recalibration included</li>
+        <li>Suitable for: operating businesses, board risk committees</li>
+      </ul>
+      <a class="btn-gold" href="#engage" style="display:block;text-align:center">Enquire</a>
+    </div>
+    <div class="tier-card">
+      <div class="tier-badge">Advisory</div>
+      <div class="tier-name">SDA Advisory</div>
+      <div class="tier-price"><strong>By mandate</strong><br>engagement-specific</div>
+      <ul class="tier-features">
+        <li>Full SDA embedded in M&A due diligence or transaction advisory</li>
+        <li>Dependency-aware valuation with calibrated severity thresholds</li>
+        <li>Deal structure recommendations from dependency profile</li>
+        <li>Viability Assessment where required</li>
+        <li>Post-completion SDADM subscription included for 12 months</li>
+        <li>Co-engagement with valuation or legal advisers</li>
+        <li>Target Intelligence and Thesis Generator access</li>
+        <li>Suitable for: M&A transactions, capital raises, restructuring</li>
+      </ul>
+      <a class="btn-ghost" href="#engage" style="display:block;text-align:center">Enquire</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROOF -->
+<div class="dark-band">
+  <div class="dark-band-inner">
+    <div class="section-label">Applied Intelligence</div>
+    <h2 class="section-title">SDA in the field.</h2>
+    <p class="section-body">The framework has been applied across M&A transactions, clinical AI governance, voice technology market entry, agricultural succession, wine industry advisory, and energy infrastructure. Selected observations.</p>
+    <div class="proof-grid" style="margin-top:40px">
+      <div class="proof-cell">
+        <p class="proof-quote">"Your challenge around sequencing, sovereignty, governance, IP and structural dependency was a blindspot and has materially repositioned my thinking."</p>
+        <div class="proof-attr">Founder, Clinical AI Platform</div>
+        <div class="proof-sector">Healthcare / AI — Data Sovereignty Dependency</div>
+      </div>
+      <div class="proof-cell">
+        <p class="proof-quote">The CLOUD Act / data sovereignty dependency identified by SDA sits directly beneath the independence value proposition of a clinical intelligence platform — and was not visible to the founding team until the dependency map was applied.</p>
+        <div class="proof-attr">SDA Applied — HealthAratus / AI Health Labs</div>
+        <div class="proof-sector">Technology / AI — Latent Regulatory Dependency</div>
+      </div>
+      <div class="proof-cell">
+        <p class="proof-quote">The wine industry's current crisis was visible in 2004. The dependencies were nameable. The cascade was mappable. The tiger was on the other side of the ravine before the first beam of the bridge went in.</p>
+        <div class="proof-attr">Shelf Space Revisited — Calcorp Capital Analyst Note</div>
+        <div class="proof-sector">Wine / Beverage — Market Dependency Cascade</div>
+      </div>
+      <div class="proof-cell">
+        <p class="proof-quote">Control of capabilities matters more than ownership of assets. A dependency that is LOW today but ⚡ Latent — where a single trigger event makes it HIGH immediately — is more dangerous than a dependency that is HIGH but actively and verifiably managed.</p>
+        <div class="proof-attr">SDA v3 Core Principle</div>
+        <div class="proof-sector">All Sectors — Velocity Rating Framework</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+    <div>
+      <div class="section-label">About</div>
+      <h2 class="section-title">Four decades of dependency thinking. Finally systematised.</h2>
+      <p class="section-body" style="margin-bottom:20px">Strategic Dependency Analysis™ is a proprietary methodology developed by Calcorp Capital Pty Ltd, an Adelaide-based M&A and corporate advisory firm founded in 1984.</p>
+      <p class="section-body" style="margin-bottom:20px">The framework's intellectual foundations trace to the CRMA (Corporate Risk Management Architecture) developed in 2005 and the Calcorp Resources Risk Value Management system — prior art that established the core insight: board risk alignment fails not because of bad data but because each director reads risk through their own prior experience. SDA gives every stakeholder a common language.</p>
+      <p class="section-body">SDA is applied by Neville Calvert, who brings four decades of experience across commercial banking, merchant banking, trade finance, project finance, and corporate advisory — including the listing of Cosentino Signature Wines PLC on London's AIM, wine industry research covered by the AFR and Financial Times, and the Adelaide Bank conversion task force.</p>
+    </div>
+    <div>
+      <div style="background:#141414;padding:36px;border-left:3px solid var(--gold)">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px">Calcorp Capital</div>
+        <div style="font-family:var(--serif);font-size:17px;color:var(--paper);font-weight:600;margin-bottom:8px">Strategic Advisory & M&A</div>
+        <div style="font-family:var(--mono);font-size:11px;color:rgba(240,235,225,0.4);margin-bottom:24px;line-height:1.7">Adelaide, South Australia<br>Founded 1984 — Relaunched 2026</div>
+        <div style="border-top:1px solid rgba(212,200,180,0.12);padding-top:20px">
+          <div style="font-family:var(--mono);font-size:10px;color:rgba(240,235,225,0.3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">Framework Provenance</div>
+          <div style="font-size:12px;color:rgba(240,235,225,0.5);line-height:1.8">
+            CRMA Framework — 2005<br>
+            Calcorp Resources Risk Value Management — prior art<br>
+            SDA v1 — M&A due diligence application<br>
+            SDA v2 — Sector overlays, DIM, SDADM, Cyber<br>
+            SDA v3 — Initiative Gate, KVIs, Viability Flag, BORD
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA + FORM -->
+<div class="dark-band" id="engage">
+  <div class="dark-band-inner">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="section-label" style="justify-content:center">Request a Briefing</div>
+      <h2 class="section-title" style="max-width:600px;margin:0 auto 16px">The conversation that should happen before the decision is made.</h2>
+      <p class="section-body" style="margin:0 auto">A 30-minute briefing on the dependency profile of your business, transaction, or sector. No obligation. The tiger on the other side of the ravine is almost always visible if you know where to look.</p>
+    </div>
+
+    <div class="form-section">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">First Name</label>
+            <input class="form-inp" type="text" placeholder="Neville" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Last Name</label>
+            <input class="form-inp" type="text" placeholder="Calvert" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Organisation</label>
+            <input class="form-inp" type="text" placeholder="Calcorp Capital">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Role</label>
+            <input class="form-inp" type="text" placeholder="Principal">
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Email</label>
+            <input class="form-inp" type="email" placeholder="neville@calcorpcapital.com.au" required>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">I am primarily</label>
+            <select class="form-inp">
+              <option value="">Select your context</option>
+              <option>A business owner or founder</option>
+              <option>A board director or chair</option>
+              <option>An M&A or corporate adviser</option>
+              <option>A family office or investor</option>
+              <option>A valuation specialist</option>
+              <option>An accounting or legal firm</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">What prompted you to reach out?</label>
+            <textarea class="form-inp" placeholder="Briefly describe the business, transaction, or sector you'd like to discuss…"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;margin-top:20px;border:none;font-size:11px;padding:14px">Request Briefing →</button>
+      </form>
+      <div id="form-success" style="display:none;text-align:center;padding:32px;background:rgba(26,92,58,0.15);border:1px solid rgba(42,138,84,0.3);margin-top:16px">
+        <div style="font-family:var(--serif);font-size:18px;color:var(--paper);margin-bottom:8px">Briefing request received.</div>
+        <div style="font-family:var(--mono);font-size:11px;color:rgba(240,235,225,0.5)">Neville Calvert will be in touch within two business days.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Strategic Dependency Analysis™</div>
+      <div class="footer-sub">
+        A proprietary methodology of<br>
+        Calcorp Capital Pty Ltd<br>
+        Adelaide, South Australia<br>
+        Founded 1984
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Framework</div>
+      <ul class="footer-links">
+        <li><a href="#framework">How SDA Works</a></li>
+        <li><a href="#categories">Dependency Categories</a></li>
+        <li><a href="#sectors">Sector Modules</a></li>
+        <li><a href="#platform">Platform & Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Engage</div>
+      <ul class="footer-links">
+        <li><a href="#engage">Request a Briefing</a></li>
+        <li><a href="#about">About Calcorp Capital</a></li>
+        <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+        <li><a href="#">Substack — Analyst Notes</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <div class="footer-base-text">© Calcorp Capital Pty Ltd — Strategic Dependency Analysis™ is a registered trademark. All rights reserved.</div>
+    <div class="footer-base-text">SDA-Analysis · Adelaide, South Australia · Australia</div>
+  </div>
+</footer>
+
+<script>
+// ── ANIMATED RADAR ────────────────────────────────────────────────
+const canvas = document.getElementById('radar-canvas');
+const ctx = canvas.getContext('2d');
+const W = 420, H = 380, CX = 210, CY = 195, R = 140;
+
+const dims = ['Financial','Market','Regulatory','Knowledge','Infrastructure','Cyber','Climate'];
+const n = dims.length;
+const angles = dims.map((_,i) => (i * 2 * Math.PI / n) - Math.PI / 2);
+
+// Raw and residual - illustrative values
+const rawTarget  = [0.78, 0.65, 0.45, 0.85, 0.35, 0.60, 0.50];
+const resTarget  = [0.55, 0.42, 0.30, 0.55, 0.25, 0.38, 0.32];
+let rawCurrent   = rawTarget.map(() => 0);
+let resCurrent   = resTarget.map(() => 0);
+let animFrame = 0;
+
+function drawRadar() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid rings
+  [0.25, 0.5, 0.75, 1].forEach(r => {
+    ctx.beginPath();
+    angles.forEach((a, i) => {
+      const x = CX + R * r * Math.cos(a);
+      const y = CY + R * r * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(212,200,180,0.08)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  });
+
+  // Axes
+  angles.forEach((a, i) => {
+    ctx.beginPath();
+    ctx.moveTo(CX, CY);
+    ctx.lineTo(CX + R * Math.cos(a), CY + R * Math.sin(a));
+    ctx.strokeStyle = 'rgba(212,200,180,0.12)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  });
+
+  // Labels
+  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(184,147,58,0.7)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  angles.forEach((a, i) => {
+    const lx = CX + (R + 22) * Math.cos(a);
+    const ly = CY + (R + 22) * Math.sin(a);
+    ctx.fillText(dims[i].substring(0,4).toUpperCase(), lx, ly);
+  });
+
+  // Raw polygon
+  ctx.beginPath();
+  angles.forEach((a, i) => {
+    const x = CX + R * rawCurrent[i] * Math.cos(a);
+    const y = CY + R * rawCurrent[i] * Math.sin(a);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(184,147,58,0.08)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(184,147,58,0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 3]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Residual polygon
+  ctx.beginPath();
+  angles.forEach((a, i) => {
+    const x = CX + R * resCurrent[i] * Math.cos(a);
+    const y = CY + R * resCurrent[i] * Math.sin(a);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(42,138,84,0.12)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(42,138,84,0.7)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Dots
+  angles.forEach((a, i) => {
+    [
+      { v: rawCurrent[i], col: 'rgba(184,147,58,0.8)' },
+      { v: resCurrent[i], col: 'rgba(42,138,84,0.9)' },
+    ].forEach(({ v, col }) => {
+      if (v > 0.02) {
+        ctx.beginPath();
+        ctx.arc(CX + R * v * Math.cos(a), CY + R * v * Math.sin(a), 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      }
+    });
+  });
+}
+
+function animateIn() {
+  animFrame++;
+  const progress = Math.min(1, animFrame / 80);
+  const ease = 1 - Math.pow(1 - progress, 3);
+  rawCurrent = rawTarget.map(v => v * ease);
+  resCurrent = resTarget.map(v => v * ease);
+  drawRadar();
+  if (progress < 1) requestAnimationFrame(animateIn);
+  else pulseLoop();
+}
+
+function pulseLoop() {
+  let t = 0;
+  function pulse() {
+    t += 0.02;
+    rawCurrent = rawTarget.map((v, i) => v + Math.sin(t + i * 0.8) * 0.03);
+    resCurrent = resTarget.map((v, i) => v + Math.sin(t + i * 0.8 + 1) * 0.02);
+    drawRadar();
+    requestAnimationFrame(pulse);
+  }
+  requestAnimationFrame(pulse);
+}
+
+setTimeout(() => requestAnimationFrame(animateIn), 400);
+
+// ── FORM ──────────────────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+// ── SMOOTH NAV ────────────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
