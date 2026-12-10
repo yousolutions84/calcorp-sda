@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strategic Dependency Analysis™ — SDA-Analysis</title>
+<title>Strategic Dependency Analysis™ — Calcorp Capital</title>
 <meta name="description" content="Strategic Dependency Analysis™ maps the dependencies that determine whether a business survives disruption — before the disruption arrives. A proprietary framework by Calcorp Capital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -678,14 +678,19 @@
     .footer-inner { grid-template-columns: 1fr; gap: 32px; }
     .footer-base { flex-direction: column; }
     .form-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .proof-cell.wide { grid-column: auto; }
   }
+  .proof-cell.wide { grid-column: 1 / -1; }
+  .form-note { font-family: var(--mono); font-size: 10px; line-height: 1.7; color: rgba(240,235,225,0.35); margin-top: 14px; letter-spacing: 0.03em; }
+  .footer-legal { max-width: 1200px; margin: 16px auto 0; font-size: 11px; line-height: 1.7; color: rgba(240,235,225,0.3); }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a class="nav-brand" href="#">SDA-Analysis</a>
+  <a class="nav-brand" href="#">Calcorp · SDA™</a>
   <ul class="nav-links">
     <li><a href="#framework">Framework</a></li>
     <li><a href="#sectors">Sectors</a></li>
@@ -712,7 +717,7 @@
       </div>
     </div>
     <div class="radar-hero">
-      <div class="radar-label">Live SDA Profile — Illustrative</div>
+      <div class="radar-label">Illustrative SDA Profile — Not a specific engagement</div>
       <canvas id="radar-canvas" width="420" height="380"></canvas>
       <div class="radar-legend">
         <div class="legend-item"><div class="legend-dot" style="background:#b8933a"></div>Raw Exposure</div>
@@ -737,16 +742,16 @@
         <div class="stat-label">Years of M&A and advisory experience behind the framework</div>
       </div>
       <div class="stat-cell">
-        <div class="stat-num">9</div>
-        <div class="stat-label">Dependency categories across core and sector-specific overlays</div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Core dependency categories, with sector overlays on top</div>
       </div>
       <div class="stat-cell">
         <div class="stat-num">v3</div>
-        <div class="stat-label">Current framework version incorporating prior art from 2005</div>
+        <div class="stat-label">Current framework version, building on prior art from 1998</div>
       </div>
       <div class="stat-cell">
         <div class="stat-num">8</div>
-        <div class="stat-label">Sector modules including Healthcare, Agriculture, NDIS, and Energy</div>
+        <div class="stat-label">Sector modules available now, including Healthcare, Agriculture, NDIS, and Energy</div>
       </div>
     </div>
   </div>
@@ -757,8 +762,8 @@
 <!-- FRAMEWORK -->
 <section id="framework">
   <div class="section-label">The Framework</div>
-  <h2 class="section-title">Built on twenty years of prior art.<br>Refined for what comes next.</h2>
-  <p class="section-body">Strategic Dependency Analysis™ was first developed as the CRMA (Corporate Risk Management Architecture) framework in 2005. SDA v3 incorporates four additions that make it genuinely prospective — assessing what is moving, not just what exists.</p>
+  <h2 class="section-title">Built on almost three decades of prior art.<br>Refined for what comes next.</h2>
+  <p class="section-body">Strategic Dependency Analysis™ was first developed as the CRMA (Corporate Risk Management Architecture) framework in 1998. SDA v3 makes it genuinely prospective — assessing what is moving, not just what exists. It is applied by Calcorp as a proprietary analytical model: the categories, the logic and the findings are published; the underlying weighting and scoring mechanics remain Calcorp's.</p>
 
   <div class="principle-grid">
     <div class="principle-cell">
@@ -769,7 +774,7 @@
     <div class="principle-cell">
       <div class="principle-num">The v3 Addition</div>
       <div class="principle-title">The Initiative Gate</div>
-      <p class="principle-body">Every new initiative — product launch, market entry, acquisition, new financing — is assessed through a six-gate sequence before commitment. The bridge-and-tiger principle applied at the point of decision, not in the rear-view mirror after the dependency is already embedded.</p>
+      <p class="principle-body">Every new initiative — product launch, market entry, acquisition, new financing — is assessed through a six-gate sequence before commitment. Dependencies are tested at the point of decision, not in the rear-view mirror after they are already embedded.</p>
     </div>
     <div class="principle-cell">
       <div class="principle-num">The Living System</div>
@@ -784,7 +789,7 @@
     <div class="principle-cell">
       <div class="principle-num">Calibrated Thresholds</div>
       <div class="principle-title">Quantified, not qualified</div>
-      <p class="principle-body">SDA v3 replaces qualitative HIGH/MEDIUM/LOW ratings with Grade C through G severity thresholds calibrated against NPAT impact, credit rating movement, regulatory obligation type, and revenue consequence. Defensible in any deal room.</p>
+      <p class="principle-body">SDA v3 replaces qualitative HIGH/MEDIUM/LOW ratings with calibrated severity thresholds tied to measurable financial, credit and regulatory consequences. Defensible in any deal room.</p>
     </div>
     <div class="principle-cell">
       <div class="principle-num">The Viability Flag</div>
@@ -860,7 +865,7 @@
         <td><span class="vel-sym" style="color:var(--amber)">↑</span></td>
         <td><span class="vel-label" style="color:var(--amber)">Increasing</span></td>
         <td>Structural forces are making this dependency more severe over time. Active management required.</td>
-        <td style="color:var(--amber)">Management action plan with KVIs within 60 days</td>
+        <td style="color:var(--amber)">Management action plan with Key Value Indicators (KVIs) within 60 days</td>
       </tr>
       <tr>
         <td><span class="vel-sym" style="color:var(--green)">↓</span></td>
@@ -883,19 +888,19 @@
     <div class="zone-strip">
       <div class="zone-cell z-red">
         <div class="zone-label">Viability Zone — Red</div>
-        <p class="zone-desc">Residual Exposure ≥70% in three or more categories simultaneously. Board notification immediate. No new capital commitments without board approval. Viability Assessment Module initiated.</p>
+        <p class="zone-desc">Severe residual exposure across several categories at once. Immediate board notification. No new capital commitments without board approval. Formal viability assessment initiated.</p>
       </div>
       <div class="zone-cell z-amber">
         <div class="zone-label">Elevated Concern — Amber</div>
-        <p class="zone-desc">Two categories at ≥70%, or one at ≥85% Residual Exposure. Board notification at next scheduled meeting. Management action plan with KVIs required within 30 days.</p>
+        <p class="zone-desc">Concentrated residual exposure in one or two categories. Board notification at the next scheduled meeting. Management action plan with KVIs required within 30 days.</p>
       </div>
       <div class="zone-cell z-yellow">
         <div class="zone-label">Watch — Yellow</div>
-        <p class="zone-desc">Any category at ≥50% with ↑ Increasing or ⚡ Latent velocity. Management action plan with KVIs required within 60 days. Quarterly review accelerated to monthly.</p>
+        <p class="zone-desc">Material exposure that is ↑ Increasing or ⚡ Latent. Management action plan with KVIs required within 60 days. Quarterly review accelerated to monthly.</p>
       </div>
       <div class="zone-cell z-green">
         <div class="zone-label">Standard — Green</div>
-        <p class="zone-desc">No category at ≥50%, or ≥50% with → Stable or ↓ Decreasing velocity. Standard quarterly RADAR reporting. Annual full recalibration.</p>
+        <p class="zone-desc">Exposure contained, or material but → Stable or ↓ Decreasing. Standard quarterly RADAR reporting. Annual full recalibration.</p>
       </div>
     </div>
   </div>
@@ -923,7 +928,7 @@
       <div class="sector-tag">NFP / Government</div>
       <div class="sector-tag">Franchise Networks</div>
     </div>
-    <p style="font-family:var(--mono);font-size:10px;color:rgba(240,235,225,0.3);margin-top:20px;letter-spacing:0.06em">Additional sector modules in development — contact us to discuss your specific sector requirements.</p>
+    <p style="font-family:var(--mono);font-size:10px;color:rgba(240,235,225,0.3);margin-top:20px;letter-spacing:0.06em">Highlighted modules are available now; the others are in development. Contact us to discuss your specific sector requirements.</p>
   </div>
 </div>
 
@@ -932,14 +937,14 @@
 <!-- PLATFORM / PRODUCT TIERS -->
 <section id="platform">
   <div class="section-label">The Platform</div>
-  <h2 class="section-title">From initial scan to living board intelligence.</h2>
-  <p class="section-body">SDA is available as a one-time advisory engagement, a recurring diagnostic subscription, or an integrated board reporting platform. Each tier builds on the last.</p>
+  <h2 class="section-title">From initial scan to full transaction mandate.</h2>
+  <p class="section-body">SDA is applied by Calcorp as a strategic model, not a self-serve tool — as a diagnostic scan or embedded in a transaction mandate, for M&amp;A advisers, corporate valuers and the businesses they act for. A recurring monitoring service is in development. Prices are in US dollars; GST applies for Australian clients.</p>
 
   <div class="tier-grid">
-    <div class="tier-card">
+    <div class="tier-card featured">
       <div class="tier-badge">Diagnostic</div>
       <div class="tier-name">SDA Scan</div>
-      <div class="tier-price">From <strong>$4,500</strong><br>per engagement</div>
+      <div class="tier-price">From <strong>US$4,500</strong><br>per engagement</div>
       <ul class="tier-features">
         <li>Rapid SDA across all five core dependency categories</li>
         <li>Sector-specific overlay applied</li>
@@ -949,24 +954,24 @@
         <li>Written advisory findings and deal implications</li>
         <li>Suitable for: pre-transaction due diligence, advisory briefing</li>
       </ul>
-      <a class="btn-ghost" href="#engage" style="display:block;text-align:center">Enquire</a>
+      <a class="btn-gold" href="#engage" style="display:block;text-align:center">Enquire</a>
     </div>
-    <div class="tier-card featured">
-      <div class="tier-badge">Subscription</div>
+    <div class="tier-card">
+      <div class="tier-badge">Roadmap — Not Yet Launched</div>
       <div class="tier-name">SDA Intelligence</div>
-      <div class="tier-price">From <strong>$1,800</strong><br>per quarter</div>
+      <div class="tier-price"><strong>Coming</strong><br>recurring monitoring</div>
       <ul class="tier-features">
         <li>Full initial SDA establishing the baseline profile</li>
         <li>Quarterly RADAR update with velocity trend</li>
-        <li>SDADM dynamic scenario monitoring</li>
+        <li>Dynamic scenario monitoring</li>
         <li>Initiative Assessment Gate for new decisions</li>
         <li>Key Value Indicator register — maintained and reported</li>
-        <li>Cyber Overlay — quarterly refresh</li>
+        <li>Cyber dependency overlay, refreshed quarterly</li>
         <li>Board-ready RADAR report each quarter</li>
         <li>Annual full recalibration included</li>
         <li>Suitable for: operating businesses, board risk committees</li>
       </ul>
-      <a class="btn-gold" href="#engage" style="display:block;text-align:center">Enquire</a>
+      <a class="btn-ghost" href="#engage" style="display:block;text-align:center">Register Interest</a>
     </div>
     <div class="tier-card">
       <div class="tier-badge">Advisory</div>
@@ -974,12 +979,12 @@
       <div class="tier-price"><strong>By mandate</strong><br>engagement-specific</div>
       <ul class="tier-features">
         <li>Full SDA embedded in M&A due diligence or transaction advisory</li>
-        <li>Dependency-aware valuation with calibrated severity thresholds</li>
+        <li>Dependency findings mapped to valuation and deal-risk inputs</li>
         <li>Deal structure recommendations from dependency profile</li>
         <li>Viability Assessment where required</li>
-        <li>Post-completion SDADM subscription included for 12 months</li>
+        <li>12 months of post-completion dependency monitoring included</li>
         <li>Co-engagement with valuation or legal advisers</li>
-        <li>Target Intelligence and Thesis Generator access</li>
+        <li>SDA-led, industry-targeted search for acquisition targets</li>
         <li>Suitable for: M&A transactions, capital raises, restructuring</li>
       </ul>
       <a class="btn-ghost" href="#engage" style="display:block;text-align:center">Enquire</a>
@@ -994,26 +999,21 @@
   <div class="dark-band-inner">
     <div class="section-label">Applied Intelligence</div>
     <h2 class="section-title">SDA in the field.</h2>
-    <p class="section-body">The framework has been applied across M&A transactions, clinical AI governance, voice technology market entry, agricultural succession, wine industry advisory, and energy infrastructure. Selected observations.</p>
+    <p class="section-body">The framework has been applied across M&amp;A transactions, clinical AI governance, agricultural succession, wine industry advisory, and energy infrastructure. Selected observations.</p>
     <div class="proof-grid" style="margin-top:40px">
-      <div class="proof-cell">
+      <div class="proof-cell wide">
         <p class="proof-quote">"Your challenge around sequencing, sovereignty, governance, IP and structural dependency was a blindspot and has materially repositioned my thinking."</p>
-        <div class="proof-attr">Founder, Clinical AI Platform</div>
+        <div class="proof-attr">Dr Nik Mbakada — Founder, AI Health Labs (HealthAratus)</div>
         <div class="proof-sector">Healthcare / AI — Data Sovereignty Dependency</div>
       </div>
       <div class="proof-cell">
-        <p class="proof-quote">The CLOUD Act / data sovereignty dependency identified by SDA sits directly beneath the independence value proposition of a clinical intelligence platform — and was not visible to the founding team until the dependency map was applied.</p>
-        <div class="proof-attr">SDA Applied — HealthAratus / AI Health Labs</div>
-        <div class="proof-sector">Technology / AI — Latent Regulatory Dependency</div>
-      </div>
-      <div class="proof-cell">
         <p class="proof-quote">The wine industry's current crisis was visible in 2004. The dependencies were nameable. The cascade was mappable. The tiger was on the other side of the ravine before the first beam of the bridge went in.</p>
-        <div class="proof-attr">Shelf Space Revisited — Calcorp Capital Analyst Note</div>
+        <div class="proof-attr">From the analyst notes — Shelf Space Revisited</div>
         <div class="proof-sector">Wine / Beverage — Market Dependency Cascade</div>
       </div>
       <div class="proof-cell">
         <p class="proof-quote">Control of capabilities matters more than ownership of assets. A dependency that is LOW today but ⚡ Latent — where a single trigger event makes it HIGH immediately — is more dangerous than a dependency that is HIGH but actively and verifiably managed.</p>
-        <div class="proof-attr">SDA v3 Core Principle</div>
+        <div class="proof-attr">From the analyst notes — SDA v3 Core Principle</div>
         <div class="proof-sector">All Sectors — Velocity Rating Framework</div>
       </div>
     </div>
@@ -1024,27 +1024,27 @@
 
 <!-- ABOUT -->
 <section id="about">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+  <div class="about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
     <div>
       <div class="section-label">About</div>
       <h2 class="section-title">Four decades of dependency thinking. Finally systematised.</h2>
-      <p class="section-body" style="margin-bottom:20px">Strategic Dependency Analysis™ is a proprietary methodology developed by Calcorp Capital Pty Ltd, an Adelaide-based M&A and corporate advisory firm founded in 1984.</p>
-      <p class="section-body" style="margin-bottom:20px">The framework's intellectual foundations trace to the CRMA (Corporate Risk Management Architecture) developed in 2005 and the Calcorp Resources Risk Value Management system — prior art that established the core insight: board risk alignment fails not because of bad data but because each director reads risk through their own prior experience. SDA gives every stakeholder a common language.</p>
-      <p class="section-body">SDA is applied by Neville Calvert, who brings four decades of experience across commercial banking, merchant banking, trade finance, project finance, and corporate advisory — including the listing of Cosentino Signature Wines PLC on London's AIM, wine industry research covered by the AFR and Financial Times, and the Adelaide Bank conversion task force.</p>
+      <p class="section-body" style="margin-bottom:20px">Strategic Dependency Analysis™ is a proprietary methodology developed by Calcorp Capital Pty Ltd, an Adelaide-based M&amp;A and corporate advisory firm founded in 1994.</p>
+      <p class="section-body" style="margin-bottom:20px">The framework's intellectual foundations trace to the CRMA (Corporate Risk Management Architecture) developed in 1998 and the Calcorp Resources Risk Value Management system — prior art that established the core insight: board risk alignment fails not because of bad data but because each director reads risk through their own prior experience. SDA gives every stakeholder a common language.</p>
+      <p class="section-body">SDA is applied by Neville Calvert, who brings four decades of experience across commercial and merchant banking, project finance and corporate advisory — including seven years as National Partner for Corporate Finance at KPMG, where he established the KPMG Global Wine Industry Group; the listing of Cosentino Signature Wines PLC on London's AIM; and the Adelaide Bank conversion task force.</p>
     </div>
     <div>
       <div style="background:#141414;padding:36px;border-left:3px solid var(--gold)">
         <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px">Calcorp Capital</div>
         <div style="font-family:var(--serif);font-size:17px;color:var(--paper);font-weight:600;margin-bottom:8px">Strategic Advisory & M&A</div>
-        <div style="font-family:var(--mono);font-size:11px;color:rgba(240,235,225,0.4);margin-bottom:24px;line-height:1.7">Adelaide, South Australia<br>Founded 1984 — Relaunched 2026</div>
+        <div style="font-family:var(--mono);font-size:11px;color:rgba(240,235,225,0.4);margin-bottom:24px;line-height:1.7">Adelaide, South Australia<br>Founded 1994</div>
         <div style="border-top:1px solid rgba(212,200,180,0.12);padding-top:20px">
           <div style="font-family:var(--mono);font-size:10px;color:rgba(240,235,225,0.3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">Framework Provenance</div>
           <div style="font-size:12px;color:rgba(240,235,225,0.5);line-height:1.8">
-            CRMA Framework — 2005<br>
+            CRMA Framework — 1998<br>
             Calcorp Resources Risk Value Management — prior art<br>
             SDA v1 — M&A due diligence application<br>
-            SDA v2 — Sector overlays, DIM, SDADM, Cyber<br>
-            SDA v3 — Initiative Gate, KVIs, Viability Flag, BORD
+            SDA v2 — Sector overlays, interaction mapping, dynamic monitoring<br>
+            SDA v3 — Initiative Gate, KVIs, Viability Flag, risk database
           </div>
         </div>
       </div>
@@ -1064,51 +1064,52 @@
     </div>
 
     <div class="form-section">
-      <form onsubmit="handleSubmit(event)">
+      <form id="briefing-form" onsubmit="handleSubmit(event)">
         <div class="form-grid">
           <div class="form-field">
-            <label class="form-label">First Name</label>
-            <input class="form-inp" type="text" placeholder="Neville" required>
+            <label class="form-label" for="f-first">First Name</label>
+            <input class="form-inp" id="f-first" name="first_name" type="text" placeholder="First name" autocomplete="given-name" required>
           </div>
           <div class="form-field">
-            <label class="form-label">Last Name</label>
-            <input class="form-inp" type="text" placeholder="Calvert" required>
+            <label class="form-label" for="f-last">Last Name</label>
+            <input class="form-inp" id="f-last" name="last_name" type="text" placeholder="Last name" autocomplete="family-name" required>
           </div>
           <div class="form-field">
-            <label class="form-label">Organisation</label>
-            <input class="form-inp" type="text" placeholder="Calcorp Capital">
+            <label class="form-label" for="f-org">Organisation</label>
+            <input class="form-inp" id="f-org" name="organisation" type="text" placeholder="Firm or company" autocomplete="organization">
           </div>
           <div class="form-field">
-            <label class="form-label">Role</label>
-            <input class="form-inp" type="text" placeholder="Principal">
+            <label class="form-label" for="f-role">Role</label>
+            <input class="form-inp" id="f-role" name="role" type="text" placeholder="Your role" autocomplete="organization-title">
           </div>
           <div class="form-field full">
-            <label class="form-label">Email</label>
-            <input class="form-inp" type="email" placeholder="neville@calcorpcapital.com.au" required>
+            <label class="form-label" for="f-email">Email</label>
+            <input class="form-inp" id="f-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
           </div>
           <div class="form-field full">
-            <label class="form-label">I am primarily</label>
-            <select class="form-inp">
+            <label class="form-label" for="f-context">I am primarily</label>
+            <select class="form-inp" id="f-context" name="context">
               <option value="">Select your context</option>
-              <option>A business owner or founder</option>
-              <option>A board director or chair</option>
-              <option>An M&A or corporate adviser</option>
-              <option>A family office or investor</option>
+              <option>An M&amp;A or corporate adviser</option>
               <option>A valuation specialist</option>
               <option>An accounting or legal firm</option>
+              <option>A business owner or founder</option>
+              <option>A board director or chair</option>
+              <option>A family office or investor</option>
               <option>Other</option>
             </select>
           </div>
           <div class="form-field full">
-            <label class="form-label">What prompted you to reach out?</label>
-            <textarea class="form-inp" placeholder="Briefly describe the business, transaction, or sector you'd like to discuss…"></textarea>
+            <label class="form-label" for="f-msg">What prompted you to reach out?</label>
+            <textarea class="form-inp" id="f-msg" name="message" placeholder="Briefly describe the business, transaction, or sector you'd like to discuss…"></textarea>
           </div>
         </div>
         <button type="submit" class="btn-gold" style="width:100%;margin-top:20px;border:none;font-size:11px;padding:14px">Request Briefing →</button>
+        <p class="form-note">Calcorp Capital uses these details only to respond to your request and to keep a record of our correspondence. We do not sell or share them. To see or correct what we hold, or to ask us to delete it, reply to any email from us.</p>
       </form>
       <div id="form-success" style="display:none;text-align:center;padding:32px;background:rgba(26,92,58,0.15);border:1px solid rgba(42,138,84,0.3);margin-top:16px">
-        <div style="font-family:var(--serif);font-size:18px;color:var(--paper);margin-bottom:8px">Briefing request received.</div>
-        <div style="font-family:var(--mono);font-size:11px;color:rgba(240,235,225,0.5)">Neville Calvert will be in touch within two business days.</div>
+        <div style="font-family:var(--serif);font-size:18px;color:var(--paper);margin-bottom:8px">Almost done — please press send.</div>
+        <div style="font-family:var(--mono);font-size:11px;color:rgba(240,235,225,0.5)">Your email app has opened with your request filled in. Once it is sent, Neville Calvert will be in touch within two business days.</div>
       </div>
     </div>
   </div>
@@ -1121,9 +1122,9 @@
       <div class="footer-brand">Strategic Dependency Analysis™</div>
       <div class="footer-sub">
         A proprietary methodology of<br>
-        Calcorp Capital Pty Ltd<br>
+        Calcorp Capital<br>
         Adelaide, South Australia<br>
-        Founded 1984
+        Founded 1994<br>Services provided by Calcorp Capital Resources Pty Ltd<br>as trustee for the Calcorp Fixed Trust<br>ABN 37 824 501 945
       </div>
     </div>
     <div>
@@ -1140,15 +1141,18 @@
       <ul class="footer-links">
         <li><a href="#engage">Request a Briefing</a></li>
         <li><a href="#about">About Calcorp Capital</a></li>
-        <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
-        <li><a href="#">Substack — Analyst Notes</a></li>
+        <!-- ADD WHEN URLS ARE CONFIRMED:
+        <li><a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://YOUR-SUBSTACK.substack.com" target="_blank" rel="noopener">Substack — Analyst Notes</a></li>
+        -->
       </ul>
     </div>
   </div>
   <div class="footer-base">
-    <div class="footer-base-text">© Calcorp Capital Pty Ltd — Strategic Dependency Analysis™ is a registered trademark. All rights reserved.</div>
-    <div class="footer-base-text">SDA-Analysis · Adelaide, South Australia · Australia</div>
+    <div class="footer-base-text">© 2026 Calcorp Capital Resources Pty Ltd as trustee for the Calcorp Fixed Trust. SDA™ and Strategic Dependency Analysis™ are trademarks of Calcorp Capital Resources Pty Ltd as trustee for the Calcorp Fixed Trust. All rights reserved.</div>
+    <div class="footer-base-text">calcorp-sda.com · Adelaide, South Australia</div>
   </div>
+  <p class="footer-legal">Calcorp Capital Resources Pty Ltd as trustee for the Calcorp Fixed Trust (ABN 37 824 501 945) provides strategic and risk analysis to support business and transaction decisions. Nothing on this site is financial product advice, a formal valuation, or a recommendation to acquire or dispose of any financial product; decisions should be made with appropriate professional advice. Illustrative profiles and analyst notes are examples, not results for any specific engagement.</p>
 </footer>
 
 <script>
@@ -1157,13 +1161,13 @@ const canvas = document.getElementById('radar-canvas');
 const ctx = canvas.getContext('2d');
 const W = 420, H = 380, CX = 210, CY = 195, R = 140;
 
-const dims = ['Financial','Market','Regulatory','Knowledge','Infrastructure','Cyber','Climate'];
+const dims = ['Financial','Market','Regulatory','Knowledge','Infrastructure'];
 const n = dims.length;
 const angles = dims.map((_,i) => (i * 2 * Math.PI / n) - Math.PI / 2);
 
 // Raw and residual - illustrative values
-const rawTarget  = [0.78, 0.65, 0.45, 0.85, 0.35, 0.60, 0.50];
-const resTarget  = [0.55, 0.42, 0.30, 0.55, 0.25, 0.38, 0.32];
+const rawTarget  = [0.78, 0.65, 0.45, 0.85, 0.40];
+const resTarget  = [0.55, 0.42, 0.30, 0.55, 0.28];
 let rawCurrent   = rawTarget.map(() => 0);
 let resCurrent   = resTarget.map(() => 0);
 let animFrame = 0;
@@ -1196,14 +1200,14 @@ function drawRadar() {
   });
 
   // Labels
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '9px "IBM Plex Mono", monospace';
   ctx.fillStyle = 'rgba(184,147,58,0.7)';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   angles.forEach((a, i) => {
-    const lx = CX + (R + 22) * Math.cos(a);
-    const ly = CY + (R + 22) * Math.sin(a);
-    ctx.fillText(dims[i].substring(0,4).toUpperCase(), lx, ly);
+    const lx = CX + (R + 30) * Math.cos(a);
+    const ly = CY + (R + 20) * Math.sin(a);
+    ctx.fillText(dims[i].toUpperCase(), lx, ly);
   });
 
   // Raw polygon
@@ -1278,9 +1282,25 @@ function pulseLoop() {
 setTimeout(() => requestAnimationFrame(animateIn), 400);
 
 // ── FORM ──────────────────────────────────────────────────────────
+// Interim: until the Zoho web-to-lead form is wired in, submissions open the
+// visitor's email app addressed to CONTACT_EMAIL with the details filled in.
+const CONTACT_EMAIL = 'neville@calcorpcapital.com.au';
 function handleSubmit(e) {
   e.preventDefault();
-  e.target.style.display = 'none';
+  const f = e.target;
+  const v = n => (f.elements[n] && f.elements[n].value || '').trim();
+  const body = [
+    'Name: ' + v('first_name') + ' ' + v('last_name'),
+    'Organisation: ' + v('organisation'),
+    'Role: ' + v('role'),
+    'Email: ' + v('email'),
+    'Context: ' + v('context'),
+    '',
+    v('message')
+  ].join('\n');
+  const subject = 'SDA briefing request — ' + (v('organisation') || (v('first_name') + ' ' + v('last_name')));
+  window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  f.style.display = 'none';
   document.getElementById('form-success').style.display = 'block';
 }
 
